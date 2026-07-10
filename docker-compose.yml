@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: ms_rabbitmq
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - ms_rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: ms_redis
+    ports:
+      - '6379:6379'
+
+  postgres_orders:
+    image: postgres:15-alpine
+    container_name: ms_orders_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: orders_db
+    ports:
+      - '5433:5432'
+    volumes:
+      - ms_orders_pgdata:/var/lib/postgresql/data
+
+  postgres_inventory:
+    image: postgres:15-alpine
+    container_name: ms_inventory_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: inventory_db
+    ports:
+      - '5434:5432'
+    volumes:
+      - ms_inventory_pgdata:/var/lib/postgresql/data
+
+  postgres_notifications:
+    image: postgres:15-alpine
+    container_name: ms_notifications_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: notifications_db
+    ports:
+      - '5435:5432'
+    volumes:
+      - ms_notifications_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ms_rabbitmq_data:
+  ms_orders_pgdata:
+  ms_inventory_pgdata:
+  ms_notifications_pgdata:

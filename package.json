@@ -1,0 +1,14 @@
+{
+  "name": "event-driven-microservices",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "start:gateway": "npm run start:dev --workspace=packages/api-gateway",
+    "start:orders": "npm run start:dev --workspace=packages/orders-service",
+    "start:notifications": "npm run start:dev --workspace=packages/notifications-service",
+    "start:inventory": "npm run start:dev --workspace=packages/inventory-service",
+    "test": "npm run test:e2e --workspaces --if-present",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  }
+}
